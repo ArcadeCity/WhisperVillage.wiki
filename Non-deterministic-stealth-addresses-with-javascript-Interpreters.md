@@ -18,6 +18,29 @@ But determinism comes with a cost. In order to achieve determinism, the person s
 
 Non-deterministic stealth addresses are described by this protocol. They differ from bip47's "deterministic" stealth addresses because the marker is not added to the blockchain, and thus the recipient's wallet cannot automatically detect and decode them. Instead, the "marker" is essentially sent to the recipient in an email or via some other out-of-band communication method. (Actually non-deterministic stealth addresses don't use a "marker" but rather something called an ephemeral private key, but I think of it as the non-deterministic equivalent of a marker.) Sending data out-of-band instead of adding it to the blockchain reduces costs and allows developers to create javascript interpreters which can display a regular bitcoin address to the payer without his wallet needing to know how the protocol works.
 
-# The How: Point Addition [this part is still being written]
+# The How: Point Addition
 
-Bitcoin addresses have two main components: a public key and a private key. The private key is something you're supposed to keep secret because it lets you move the money in the bitcoin address. The public key is fine to share with people, it's practically the same thing as a bitcoin address, which you need to send to people if you want to receive money. When a bitcoin address receives money, , and a bitcoin address
+Bitcoin addresses have two main components: a public key and a private key. The private key is something you're supposed to keep secret because it lets you move the money in the bitcoin address. The public key is fine to share with people, it's practically the same thing as a bitcoin address but with a special encoding so that bitcoin wallets can recognize them. You're supposed to share your bitcoin address with people in order to receive money from them and it's also fine to share the underlying public key.
+
+Public keys and private keys are both made of numbers. Imagine a simplified public keys system that works like this:
+
+123 <-- that's a public key
+ABC <-- that's a private key
+
+456 <-- that's another public key
+DEF <-- that's another private key
+
+One of the things you can do with public key cryptography is called point addition. Point addition allows you to add two public keys and two private keys together and still get a valid keypair. For example:
+
+142536 <-- that's 123 and 456 added together
+ADBECF <-- that's ABC and DEF added together
+
+Those are both still perfectly valid public keys and private keys, and moreover, the "combined private key" is capable of spending money that someone sent to the "combined public key."
+
+Stealth addresses take advantage of the point addition property to enhance the recipient's privacy. The recipient of the money can create a public key (such as 123), put it on a public website, and keep the private key secret. The police may blacklist his public key but that's fine because, as you'll see in a moment, he won't actually receive any money at that public key. Instead, it will only serve as a "linking key" which other people can use to send money to other bitcoin addresses that are not blacklisted but in such a way that the recipient can still recover the money in those addresses.
+
+Users who want to use these linking keys just have to visit the public website. Their browser will generate a fresh keypair, which I call an ephemeral keypair. (In the example above, 456/DEF might be an ephemeral keypair.) Their browser also automatically adds their ephemeral pubkey to the recipient's linking key and thus derives 142536 -- the stealth address -- which it displays to the visitor. Each visitor to the site will see a different stealth address because their browser will generate a different ephemeral keypair. After they send money to the stealth address, they can email their ephemeral private key to the recipient of the money. He can then add the ephemeral private key to his linking key's private key and thus derive the private key he needs to take money out of the stealth address. Voila! He received money to a unique address that is not on anyone's blacklist, which is very censorship resistant, and the people visiting his website did not need a special wallet that knows the protocol and also did not need to add a special marker to the blockchain and thus incur an unnecessary expense.
+
+# Summing up
+
+Non-deterministic stealth addresses with javascript interpreters are a useful addition to the bitcoin privacy toolset. They allow greater censorship resistance when receiving payments but at a lower cost than BIP 47 stealth addresses, with less blockchain bloat, and without requiring bitcoin wallets to implement additional software.
