@@ -24,16 +24,22 @@ Bitcoin addresses have two main components: a public key and a private key. The 
 
 Public keys and private keys are both made of numbers. Imagine a simplified public keys system that works like this:
 
+```
 123 <-- that's a public key
 ABC <-- that's a private key
+```
 
+```
 456 <-- that's another public key
 DEF <-- that's another private key
+```
 
 One of the things you can do with public key cryptography is called point addition. Point addition allows you to add two public keys and two private keys together and still get a valid keypair. For example:
 
+```
 142536 <-- that's 123 and 456 added together
 ADBECF <-- that's ABC and DEF added together
+```
 
 Those are both still perfectly valid public keys and private keys, and moreover, the "combined private key" is capable of spending money that someone sent to the "combined public key."
 
