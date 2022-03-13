@@ -50,4 +50,5 @@ Non-deterministic stealth addresses with javascript interpreters are a useful ad
 * Stealth addresses are bitcoin addresses that are created using point addition by two or more people working together 
 * Only one of those people can withdraw money from the stealth address, and exchanges or governments can't know whose it is
 * Point addition works like this: take two or more public keys and add them together to get a new pubkey -- the stealth address
-* To get the stealth address's private key, add together the original private keys
+* The only way to get the stealth address's private key is to add together all the original private keys
+* The money "senders" and the recipient create the stealth address, and the senders give their private keys to the money recipient
