@@ -44,3 +44,10 @@ Users who want to use these linking keys just have to visit the public website. 
 # Summing up
 
 Non-deterministic stealth addresses with javascript interpreters are a useful addition to the bitcoin privacy toolset. They allow greater censorship resistance when receiving payments but at a lower cost than BIP 47 stealth addresses, with less blockchain bloat, and without requiring bitcoin wallets to implement additional software.
+
+# TLDR
+
+* Stealth addresses are bitcoin addresses that are created using point addition by two or more people working together 
+* Only one of those people can withdraw money from the stealth address, and exchanges or governments can't know whose it is
+* Point addition works like this: take two or more public keys and add them together to get a new pubkey -- the stealth address
+* To get the stealth address's private key, add together the original private keys
