@@ -1,4 +1,9 @@
-`Author: Super Testnet`
+```
+Whisper Addresses
+Nondeterministic stealth addresses with JavaScript interpreters
+Author: Super Testnet
+```
+
 
 # Intro
 
